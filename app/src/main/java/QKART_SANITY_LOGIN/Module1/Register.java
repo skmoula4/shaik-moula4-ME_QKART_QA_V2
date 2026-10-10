@@ -37,7 +37,11 @@ public class Register {
             // Concatenate the timestamp to string to form unique timestamp
             test_data_username = Username + "_" + String.valueOf(timestamp.getTime());
         else
+<<<<<<< ours
              test_data_username = Username;
+=======
+        test_data_username = Username;
+>>>>>>> theirs
 
         // Type the generated username in the username field
         username_txt_box.sendKeys(test_data_username);
@@ -64,6 +68,7 @@ public class Register {
         // Wait for registration to complete
         Thread.sleep(3000);
 
+        // SLEEP_STMT_06: Wait for new user to get created in the backend
 
         this.lastGeneratedUsername = test_data_username;
 

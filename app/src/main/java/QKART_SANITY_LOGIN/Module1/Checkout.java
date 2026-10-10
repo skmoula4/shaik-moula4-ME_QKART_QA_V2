@@ -33,6 +33,7 @@ public class Checkout {
              * Click on the "Add new address" button, enter the addressString in the address
              * text box and click on the "ADD" button to save the address
              */
+<<<<<<< ours
             WebElement addNewAddressbutton= driver.findElement(By.xpath("//button[normalize-space()='Add new address']"));
             addNewAddressbutton.click();
             WebElement newAddress = driver.findElement(By.xpath("//textarea[contains(@placeholder,'Enter your complete address')]"));
@@ -41,6 +42,9 @@ public class Checkout {
             driver.findElement(By.xpath("//button[normalize-space()='Add']")).click();
 
             return true;
+=======
+            return false;
+>>>>>>> theirs
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
             return false;
@@ -110,11 +114,15 @@ public class Checkout {
      */
     public Boolean placeOrder() {
         try {
+<<<<<<< ours
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find the "PLACE ORDER" button and click on it
             WebElement placeOrderButton = driver.findElement(By.xpath("//button[normalize-space()='PLACE ORDER']"));
             placeOrderButton.click();
             return true;
+=======
+            return false;
+>>>>>>> theirs
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());
