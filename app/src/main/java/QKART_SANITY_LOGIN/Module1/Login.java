@@ -13,9 +13,14 @@ import org.openqa.selenium.support.ui.FluentWait;
 public class Login {
     RemoteWebDriver driver;
     String url = "https://qkart-qa-web.labs.crio.do/login";
+    public static FluentWait<WebDriver> wait;
+
 
     public Login(RemoteWebDriver driver) {
         this.driver = driver;
+        wait = new FluentWait<WebDriver>(this.driver).withTimeout((Duration.ofSeconds(30L)))
+                                .pollingEvery(Duration.ofMillis(250)).ignoring(Exception.class);
+
     }
 
     public void navigateToLoginPage() {
@@ -32,7 +37,7 @@ public class Login {
         username_txt_box.sendKeys(Username);
 
         // Wait for user name to be entered
-        Thread.sleep(1000);
+        //Thread.sleep(1000);
 
         // Find the password Text Box
         WebElement password_txt_box = this.driver.findElement(By.id("password"));
@@ -48,7 +53,8 @@ public class Login {
 
         // SLEEP_STMT_13: Wait for Login to Complete
         // Wait for Login action to complete
-        Thread.sleep(5000);
+        //Thread.sleep(5000);
+        wait.until(ExpectedConditions.invisibilityOf(login_button));
 
         return this.VerifyUserLoggedIn(Username);
     }

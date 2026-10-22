@@ -33,7 +33,6 @@ public class Checkout {
              * Click on the "Add new address" button, enter the addressString in the address
              * text box and click on the "ADD" button to save the address
              */
-<<<<<<< ours
             WebElement addNewAddressbutton= driver.findElement(By.xpath("//button[normalize-space()='Add new address']"));
             addNewAddressbutton.click();
             WebElement newAddress = driver.findElement(By.xpath("//textarea[contains(@placeholder,'Enter your complete address')]"));
@@ -42,9 +41,6 @@ public class Checkout {
             driver.findElement(By.xpath("//button[normalize-space()='Add']")).click();
 
             return true;
-=======
-            return false;
->>>>>>> theirs
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
             return false;
@@ -66,9 +62,9 @@ public class Checkout {
             List<WebElement> addressRadioButtons =driver.findElements(By.xpath("//input[@name='address']"));
             
             for(WebElement address : addressRadioButtons){
-                System.out.println(address.getText());
+                //System.out.println(address.getText());
                WebElement addressLable = address.findElement(By.xpath("./ancestor::div[./span]"));
-               System.out.println(addressLable.getText()); 
+               //System.out.println(addressLable.getText()); 
                if(addressLable.getText().equalsIgnoreCase(addressToSelect)){
                     address.click();
                     return true;
@@ -100,7 +96,7 @@ public class Checkout {
             if(!flag){
             System.out.println("Content on cart page is not correct");
             }else{
-                System.out.println("Content on cart page is correct");
+               // System.out.println("Content on cart page is correct");
             }
             return flag;
         }catch(Exception e){
@@ -114,15 +110,11 @@ public class Checkout {
      */
     public Boolean placeOrder() {
         try {
-<<<<<<< ours
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find the "PLACE ORDER" button and click on it
             WebElement placeOrderButton = driver.findElement(By.xpath("//button[normalize-space()='PLACE ORDER']"));
             placeOrderButton.click();
             return true;
-=======
-            return false;
->>>>>>> theirs
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());

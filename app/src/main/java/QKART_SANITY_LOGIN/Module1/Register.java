@@ -13,9 +13,11 @@ public class Register {
     RemoteWebDriver driver;
     String url = "https://qkart-qa-web.labs.crio.do/register";
     public String lastGeneratedUsername = "";
+    public static WebDriverWait wait;
 
     public Register(RemoteWebDriver driver) {
         this.driver = driver;
+        wait = new WebDriverWait(driver, 10);
     }
 
     public void navigateToRegisterPage() {
@@ -37,11 +39,7 @@ public class Register {
             // Concatenate the timestamp to string to form unique timestamp
             test_data_username = Username + "_" + String.valueOf(timestamp.getTime());
         else
-<<<<<<< ours
-             test_data_username = Username;
-=======
-        test_data_username = Username;
->>>>>>> theirs
+            test_data_username = Username;
 
         // Type the generated username in the username field
         username_txt_box.sendKeys(test_data_username);
@@ -66,9 +64,10 @@ public class Register {
         // Click the register now button
         register_now_button.click();
         // Wait for registration to complete
-        Thread.sleep(3000);
 
         // SLEEP_STMT_06: Wait for new user to get created in the backend
+        WebElement toastBar = driver.findElement(By.xpath("//div[@id='notistack-snackbar']"));
+        wait.until(ExpectedConditions.visibilityOf(toastBar));
 
         this.lastGeneratedUsername = test_data_username;
 

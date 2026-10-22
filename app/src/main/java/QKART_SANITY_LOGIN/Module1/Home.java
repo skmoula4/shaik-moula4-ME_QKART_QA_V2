@@ -1,10 +1,16 @@
 package QKART_SANITY_LOGIN.Module1;
 
+import net.bytebuddy.description.NamedElement;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.jar.Attributes.Name;
+
 import org.apache.commons.compress.archivers.zip.X000A_NTFS;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WebDriver.Window;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -12,9 +18,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class Home {
     RemoteWebDriver driver;
     String url = "https://qkart-qa-web.labs.crio.do";
+    public final WebDriverWait wait;
 
     public Home(RemoteWebDriver driver) {
         this.driver = driver;
+        wait = new WebDriverWait(driver, 10);
     }
 
     public void navigateToHome() {
@@ -41,8 +49,8 @@ public class Home {
     }
 
     /*
-<<<<<<< ours
-     * Returns Boolean if searching for the given product name occurs without any errors
+     * Returns Boolean if searching for the given product name occurs without any
+     * errors
      */
     public Boolean searchForProduct(String product) {
         try {
@@ -55,14 +63,6 @@ public class Home {
             searchBarElement.sendKeys(product);
             Thread.sleep(3000);
 
-
-=======
-     * Returns Boolean if searching for the given product name occurs without any
-     * errors
-     */
-    public Boolean searchForProduct(String product) {
-        try {
->>>>>>> theirs
             return true;
         } catch (Exception e) {
             System.out.println("Error while searching for a product: " + e.getMessage());
@@ -74,19 +74,14 @@ public class Home {
      * Returns Array of Web Elements that are search results and return the same
      */
     public List<WebElement> getSearchResults() {
-<<<<<<< ours
-        List<WebElement> searchResults = new ArrayList<WebElement>() {};
+        List<WebElement> searchResults = new ArrayList<WebElement>() {
+        };
         try {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 03: MILESTONE 1
             // Find all webelements corresponding to the card content section of each of
             // search results
             searchResults = driver.findElements(By.cssSelector(".MuiCardContent-root"));
 
-=======
-        List<WebElement> searchResults = new ArrayList<WebElement>() {
-        };
-        try {
->>>>>>> theirs
             return searchResults;
         } catch (Exception e) {
             System.out.println("There were no search results: " + e.getMessage());
@@ -107,7 +102,6 @@ public class Home {
             WebElement element = driver.findElement(By.xpath("//h4[test()=' No products found "));
             status = element.isDisplayed();
 
-
             return status;
         } catch (Exception e) {
             return status;
@@ -119,16 +113,11 @@ public class Home {
      */
     public Boolean addProductToCart(String productName) {
         try {
-<<<<<<< ours
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             /*
-             * Iterate through each product on the page to find the WebElement corresponding to the
-             * matching productName
-=======
-            /*
              * Iterate through each product on the page to find the WebElement corresponding
-             * to the matching productName
->>>>>>> theirs
+             * to the
+             * matching productName
              * 
              * Click on the "ADD TO CART" button for that element
              * 
@@ -160,8 +149,7 @@ public class Home {
         try {
             // TODO: CRIO_TASK_MODULE_TEST_AUTOMATION - TEST CASE 05: MILESTONE 4
             // Find and click on the the Checkout button
-            WebElement checkOut =
-                    driver.findElement(By.xpath("//button[normalize-space()='Checkout']"));
+            WebElement checkOut = driver.findElement(By.xpath("//button[normalize-space()='Checkout']"));
             checkOut.click();
             status = true;
             return status;
@@ -172,8 +160,8 @@ public class Home {
     }
 
     /*
-<<<<<<< ours
-     * Return Boolean denoting the status of change quantity of product in cart operation
+     * Return Boolean denoting the status of change quantity of product in cart
+     * operation
      */
     public Boolean changeProductQuantityinCart(String productName, int quantity) {
         try {
@@ -183,8 +171,7 @@ public class Home {
             // Increment or decrement the quantity of the matching product until the current
             // quantity is reached (Note: Keep a look out when then input quantity is 0,
             // here we need to remove the item completely from the cart)
-            List<WebElement> parenttElements =
-                    driver.findElements(By.xpath("//div[@class='MuiBox-root css-1gjj37g']"));
+            List<WebElement> parenttElements = driver.findElements(By.xpath("//div[@class='MuiBox-root css-1gjj37g']"));
 
             for (WebElement parentElement : parenttElements) {
 
@@ -215,16 +202,6 @@ public class Home {
 
                 }
             }
-=======
-     * Return Boolean denoting the status of change quantity of product in cart
-     * operation
-     */
-    public Boolean changeProductQuantityinCart(String productName, int quantity) {
-        try {
-
->>>>>>> theirs
-
-
 
             return false;
         } catch (Exception e) {
@@ -243,17 +220,11 @@ public class Home {
             WebElement cartParent = driver.findElement(By.className("cart"));
             List<WebElement> cartContents = cartParent.findElements(By.className("css-zgtx0t"));
 
-<<<<<<< ours
-            ArrayList<String> actualCartContents = new ArrayList<String>() {};
-            for (WebElement cartItem : cartContents) {
-                actualCartContents.add(
-                        cartItem.findElement(By.className("css-1gjj37g")).getText().split("\n")[0]);
-=======
             ArrayList<String> actualCartContents = new ArrayList<String>() {
             };
             for (WebElement cartItem : cartContents) {
-                actualCartContents.add(cartItem.findElement(By.className("css-1gjj37g")).getText().split("\n")[0]);
->>>>>>> theirs
+                actualCartContents.add(
+                        cartItem.findElement(By.className("css-1gjj37g")).getText().split("\n")[0]);
             }
 
             for (String expected : expectedCartContents) {
@@ -269,4 +240,96 @@ public class Home {
             return false;
         }
     }
+
+    public void clickLink(String linkText) {
+        driver.findElement(By.linkText(linkText)).click();
+    }
+
+    public boolean verifyCurrentUrl(String expectUrl) {
+        String actualUrl = driver.getCurrentUrl();
+        if (actualUrl.equals(expectUrl)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void switchToParentWindow(String parentWindow) {
+        driver.switchTo().window(parentWindow);
+    }
+
+    public void switchToNewTab(String parentWindow) {
+
+        List<String> handles = new ArrayList<>(driver.getWindowHandles());
+
+        if (!handles.get(handles.size() - 1).equals(parentWindow)) {
+            driver.switchTo().window(handles.get(handles.size() - 1));
+
+        }
+
+    }
+
+    public void closeNewTabsAndSwitchBack(String parentWindow) {
+
+        Set<String> chiledWindows = driver.getWindowHandles();
+        for (String window : chiledWindows) {
+            if (!window.equals(parentWindow)) {
+                driver.switchTo().window(window);
+                driver.close();
+
+            }
+        }
+        driver.switchTo().window(parentWindow);
+
+    }
+
+    public boolean isHeaderDisplayed(String header) {
+
+        WebElement headerElement = driver.findElement(By.xpath("//h2"));
+        String actualHeader = headerElement.getText();
+        if (actualHeader.trim().equalsIgnoreCase(header)) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+    public void fillContactUs(String Name, String Email, String message) {
+        try {
+            WebElement nameElement = driver.findElement(By.xpath("//input[@placeholder='Name']"));
+            WebElement emaiElement = driver.findElement(By.xpath("//input[@placeholder='Email']"));
+            WebElement messagElement = driver.findElement(By.xpath("//input[@placeholder='Message']"));
+            WebElement contactUsBtnElement = driver.findElement(By.xpath("//button[contains(normalize-space(.),'Contact Now')]"));
+
+            nameElement.sendKeys(Name);
+            emaiElement.sendKeys(Email);
+            messagElement.sendKeys(message);
+            contactUsBtnElement.click();
+
+        } catch (Exception e) {
+            System.out.println("Exception while filling contact us" + e);
+        }
+
+    }
+
+    public boolean verifyVisibilityContactUs() {
+        try {
+            WebElement contactUsForm = driver.findElement(By.xpath("//div[@class='card-block']"));
+            wait.until(ExpectedConditions.visibilityOf(contactUsForm));
+            return contactUsForm.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean verifyDisableContactUs() {
+        try {
+            return wait.until(ExpectedConditions.invisibilityOfElementLocated(
+                By.xpath("//div[@class='card-block']")));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
 }
