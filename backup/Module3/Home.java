@@ -61,7 +61,12 @@ public class Home {
             WebElement searchBarElement = driver.findElement(By.id("mui-1"));
             searchBarElement.clear();
             searchBarElement.sendKeys(product);
-            Thread.sleep(3000);
+            
+            wait.until(ExpectedConditions.or(
+                ExpectedConditions.presenceOfElementLocated(By.xpath("//h4[test()=' No products found ")),
+                ExpectedConditions.presenceOfElementLocated(By.cssSelector(".MuiCardContent-root"))
+            ));
+            
 
             return true;
         } catch (Exception e) {
@@ -189,12 +194,16 @@ public class Home {
                             WebElement pluseButton = parentElement
                                     .findElement(By.xpath(".//*[@data-testid='AddOutlinedIcon']"));
                             pluseButton.click();
-                            Thread.sleep(3000);
+                            wait.until(ExpectedConditions.textToBePresentInElement(parentElement
+                            .findElement(By.xpath(".//div[@data-testid='item-qty']")), String.valueOf(actualQty+1)));
+                            //Thread.sleep(3000);
                         } else if (quantity < actualQty) { // 0 < 1
                             WebElement minusButton = parentElement.findElement(
                                     By.xpath(".//*[@data-testid='RemoveOutlinedIcon']"));
                             minusButton.click();
-                            Thread.sleep(3000);
+                            wait.until(ExpectedConditions.textToBePresentInElement(parentElement
+                            .findElement(By.xpath(".//div[@data-testid='item-qty']")), String.valueOf(actualQty-1)));
+                            //Thread.sleep(3000);
                         } else if (actualQty == quantity) {
                             break;
                         }
