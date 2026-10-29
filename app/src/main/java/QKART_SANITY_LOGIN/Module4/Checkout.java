@@ -37,19 +37,16 @@ public class Checkout {
             WebElement AddressBox = driver.findElement(By.className("MuiOutlinedInput-input"));
             AddressBox.clear();
             AddressBox.sendKeys(addresString);
-
-            List<WebElement> buttons = driver.findElements(By.className("css-177pwqq"));
-            for (WebElement button : buttons) {
-                if (button.getText().equals("ADD")) {
-                    button.click();
+            driver.findElement(By.xpath("//button[normalize-space()='Add']")).click();
+            //List<WebElement> buttons = driver.findElements(By.className("css-177pwqq"));
+            
                     WebDriverWait wait = new WebDriverWait(driver, 30);
                     wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(By.xpath(String.format(
-                            "//*[@class='MuiTypography-root MuiTypography-body1 css-yg30e6' and text()='%s']",
+                            "//*[@class='MuiTypography-root MuiTypography-body1 css-uckjdc-MuiTypography-root' and text()='%s']",
                             addresString))));
                     return true;
-                }
-            }
-            return false;
+                
+            
         } catch (Exception e) {
             System.out.println("Exception occurred while entering address: " + e.getMessage());
             return false;
@@ -66,16 +63,18 @@ public class Checkout {
              * Iterate through all the address boxes to find the address box with matching
              * text, addressToSelect and click on it
              */
-            WebElement parentBox = driver.findElement(By.xpath("//*[@id=\"root\"]/div/div[2]/div[1]/div/div[1]"));
-            List<WebElement> allBoxes = parentBox.findElements(By.className("not-selected"));
-
-            for (WebElement box : allBoxes) {
-                if (box.findElement(By.className("css-yg30e6")).getText().replaceAll(" ", "")
-                        .equals(addressToSelect.replaceAll(" ", ""))) {
-                    box.findElement(By.tagName("input")).click();
+            List<WebElement> addressRadioButtons =driver.findElements(By.xpath("//input[@name='address']"));
+            
+            for(WebElement address : addressRadioButtons){
+                //System.out.println(address.getText());
+               WebElement addressLable = address.findElement(By.xpath("./ancestor::div[./span]"));
+               //System.out.println(addressLable.getText()); 
+               if(addressLable.getText().equalsIgnoreCase(addressToSelect)){
+                    address.click();
                     return true;
                 }
             }
+
             System.out.println("Unable to find the given address");
             return false;
         } catch (Exception e) {
@@ -92,14 +91,9 @@ public class Checkout {
     public Boolean placeOrder() {
         try {
             // Find the "PLACE ORDER" button and click on it
-            List<WebElement> elements = driver.findElementsByClassName("css-177pwqq");
-            for (WebElement element : elements) {
-                if (element.getText().equals("PLACE ORDER")) {
-                    element.click();
-                    return true;
-                }
-            }
-            return false;
+            WebElement placeOrderButton = driver.findElement(By.xpath("//button[normalize-space()='PLACE ORDER']"));
+            placeOrderButton.click();
+            return true;
 
         } catch (Exception e) {
             System.out.println("Exception while clicking on PLACE ORDER: " + e.getMessage());

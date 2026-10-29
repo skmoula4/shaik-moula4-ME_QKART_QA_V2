@@ -50,11 +50,15 @@ public class Home {
             WebElement searchBox = driver.findElement(By.xpath("//input[@name='search'][1]"));
             searchBox.clear();
             searchBox.sendKeys(product);
+
+            String xpath = String.format("//p[contains(text(),'%s')]", product);
+            //System.out.println("Resultant xpath is : " + xpath);
             // TODO: CRIO_TASK_MODULE_XPATH - M0 Fix broken Xpath
-            WebDriverWait wait = new WebDriverWait(driver,30);
-            wait.until(ExpectedConditions.or(ExpectedConditions.textToBePresentInElementLocated(By.className("css-yg30ev6"), product),
-            ExpectedConditions.presenceOfElementLocated(By.xpath("//*[@id=\"root\"]/div/div[3]/div[1]/div[2]/div/h4"))));
-            Thread.sleep(3000);
+            WebDriverWait wait = new WebDriverWait(driver, 30);
+            wait.until(ExpectedConditions.or(
+                    ExpectedConditions.presenceOfElementLocated(By.xpath("//h4[text()=' No products found ']")),
+                    ExpectedConditions.textToBePresentInElementLocated(By.xpath(xpath), product)));
+            //Thread.sleep(3000);
             return true;
         } catch (Exception e) {
             System.out.println("Error while searching for a product: " + e.getMessage());
@@ -71,7 +75,7 @@ public class Home {
         try {
             // Find all webelements corresponding to the card content section of each of
             // search results
-            searchResults = driver.findElementsByClassName("css-1qw96cp");
+            searchResults = driver.findElements(By.xpath("//div[contains(@class,'MuiCardContent-root')]"));
             return searchResults;
         } catch (Exception e) {
             System.out.println("There were no search results: " + e.getMessage());
@@ -108,10 +112,10 @@ public class Home {
              * 
              * Return true if these operations succeeds
              */
-            List<WebElement> gridContent = driver.findElementsByClassName("css-sycj1h");
+            List<WebElement> gridContent = driver.findElements(By.xpath("//div[contains(@class,'MuiCard-root')]"));
             for (WebElement cell : gridContent) {
-                if (productName.contains(cell.findElement(By.className("css-yg30e6")).getText())) {
-                    cell.findElement(By.tagName("button")).click();
+                if (productName.contains(cell.findElement(By.xpath(".//p[contains(@class,'css-uckjdc-MuiTypography-root')]")).getText())) {
+                    cell.findElement(By.xpath(".//button[normalize-space()='Add to cart']")).click();
 
                     WebDriverWait wait = new WebDriverWait(driver, 30);
                     wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(
@@ -167,7 +171,8 @@ public class Home {
             int currentQty;
             for (WebElement item : cartContents) {
                 // Find the matching product from the cart items
-                if (productName.contains(item.findElement(By.xpath("//*[@class='MuiBox-root css-1gjj37g']/div[1]")).getText())) {
+                if (productName.contains(
+                        item.findElement(By.xpath("//*[@class='MuiBox-root css-1gjj37g']/div[1]")).getText())) {
                     currentQty = Integer.valueOf(item.findElement(By.className("css-olyig7")).getText());
 
                     // Click on the + or - buttons appropriately to set the correct quantity of the
@@ -176,13 +181,13 @@ public class Home {
                         if (currentQty < quantity) {
                             // increase Qty
                             item.findElements(By.tagName("button")).get(1).click();
-                         
+
                         } else {
                             // decrease Qty
                             item.findElements(By.tagName("button")).get(0).click();
                         }
 
-                        synchronized (driver){
+                        synchronized (driver) {
                             driver.wait(2000);
                         }
 
@@ -214,13 +219,13 @@ public class Home {
             // Iterate through expectedCartContents and check if item with matching product
             // name is present in the cart
 
-            WebElement cartParent = driver.findElement(By.className("cart"));
-            List<WebElement> cartContents = cartParent.findElements(By.className("css-zgtx0t"));
+            WebElement cartParent = driver.findElement(By.xpath("//div[@class='cart MuiBox-root css-0']"));
+            List<WebElement> cartContents = cartParent.findElements(By.xpath(".//div[@class='MuiBox-root css-zgtx0t']"));
 
             ArrayList<String> actualCartContents = new ArrayList<String>() {
             };
             for (WebElement cartItem : cartContents) {
-                actualCartContents.add(cartItem.findElement(By.className("css-1gjj37g")).getText().split("\n")[0]);
+                actualCartContents.add(cartItem.findElement(By.xpath(".//div[@class='MuiBox-root css-1gjj37g']")).getText().split("\n")[0]);
             }
 
             for (String expected : expectedCartContents) {

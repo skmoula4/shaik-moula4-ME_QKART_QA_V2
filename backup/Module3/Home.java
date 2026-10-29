@@ -132,7 +132,7 @@ public class Home {
             List<WebElement> producList = driver.findElements(By.cssSelector(".MuiCard-root"));
             for (WebElement product : producList) {
                 if (product.getText().contains(productName)) {
-                    product.findElement(By.xpath("//button[normalize-space()='Add to cart']"))
+                    product.findElement(By.xpath(".//button[normalize-space()='Add to cart']"))
                             .click();
                     return true;
 
